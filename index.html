@@ -1,0 +1,1336 @@
+<!doctype html>
+<html lang="de">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zulassungsschilder Düsseldorf - Alle Kennzeichen für Ihr Fahrzeug</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100%;
+      color: #1a1a1a;
+    }
+    
+    html {
+      height: 100%;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    /* Header */
+    .header {
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .logo-icon {
+      font-size: 36px;
+    }
+    
+    .nav {
+      display: flex;
+      gap: 30px;
+    }
+    
+    .nav a {
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      transition: opacity 0.3s;
+    }
+    
+    .nav a:hover {
+      opacity: 0.7;
+    }
+    
+    /* Hero Section */
+    .hero {
+      padding: 80px 40px;
+      text-align: center;
+    }
+    
+    .hero h1 {
+      font-size: 52px;
+      margin: 0 0 20px 0;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      font-size: 22px;
+      margin: 0 0 40px 0;
+      opacity: 0.9;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      padding: 18px 40px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    
+    /* Services Section */
+    .services {
+      padding: 80px 40px;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 42px;
+      margin: 0 0 60px 0;
+      font-weight: bold;
+    }
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .service-card {
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .service-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    
+    .service-card h3 {
+      font-size: 24px;
+      margin: 0 0 15px 0;
+      font-weight: bold;
+    }
+    
+    .service-card p {
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0 0 20px 0;
+    }
+    
+    .service-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .service-features li {
+      padding: 8px 0;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .service-features li:before {
+      content: "✓";
+      font-weight: bold;
+      font-size: 18px;
+    }
+    
+    /* Features Section */
+    .features {
+      padding: 80px 40px;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .feature-item {
+      text-align: center;
+    }
+    
+    .feature-icon {
+      font-size: 56px;
+      margin-bottom: 20px;
+    }
+    
+    .feature-item h3 {
+      font-size: 22px;
+      margin: 0 0 12px 0;
+      font-weight: bold;
+    }
+    
+    .feature-item p {
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+    }
+    
+    /* Contact Section */
+    .contact {
+      padding: 80px 40px;
+    }
+    
+    .contact-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .contact-item {
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .contact-item-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+    
+    .contact-item h3 {
+      font-size: 20px;
+      margin: 0 0 10px 0;
+      font-weight: bold;
+    }
+    
+    .contact-item p {
+      font-size: 16px;
+      margin: 0;
+      line-height: 1.6;
+    }
+    
+    .contact-form-section {
+      max-width: 700px;
+      margin: 60px auto 0;
+    }
+    
+    .contact-form {
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    
+    .contact-form h3 {
+      font-size: 28px;
+      margin: 0 0 30px 0;
+      text-align: center;
+    }
+    
+    .contact-success {
+      text-align: center;
+      padding: 60px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    
+    .contact-success h3 {
+      font-size: 28px;
+      margin: 0 0 15px 0;
+    }
+    
+    .contact-success p {
+      font-size: 16px;
+      margin: 10px 0;
+      line-height: 1.6;
+    }
+    
+    /* Impressum & AGB Section */
+    .legal-section {
+      padding: 80px 40px;
+    }
+    
+    .legal-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .legal-content h3 {
+      font-size: 28px;
+      margin: 40px 0 20px 0;
+      font-weight: bold;
+    }
+    
+    .legal-content h3:first-of-type {
+      margin-top: 0;
+    }
+    
+    .legal-content p {
+      font-size: 16px;
+      line-height: 1.8;
+      margin: 15px 0;
+    }
+    
+    .legal-content ul {
+      font-size: 16px;
+      line-height: 1.8;
+      margin: 15px 0;
+      padding-left: 25px;
+    }
+    
+    .legal-content li {
+      margin: 10px 0;
+    }
+    
+    /* Order Section */
+    .order-section {
+      padding: 80px 40px;
+    }
+    
+    .order-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .order-container {
+      position: relative;
+    }
+    
+    .order-form {
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+    
+    .kennzeichen-preview {
+      margin: 30px 0;
+      display: flex;
+      justify-content: center;
+    }
+    
+    .preview-plate {
+      background: linear-gradient(to bottom, #ffffff 0%, #f0f0f0 100%);
+      border: 3px solid #000;
+      border-radius: 8px;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      font-family: 'Arial Black', sans-serif;
+    }
+    
+    .preview-eu {
+      background: #003399;
+      color: #ffcc00;
+      padding: 8px 6px;
+      border-radius: 4px;
+      text-align: center;
+      min-width: 35px;
+    }
+    
+    .preview-stars {
+      font-size: 8px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    
+    .preview-d {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    
+    .preview-text {
+      display: flex;
+      gap: 10px;
+      font-size: 32px;
+      font-weight: bold;
+      color: #000;
+      letter-spacing: 2px;
+    }
+    
+    .submit-button {
+      width: 100%;
+      padding: 18px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+    
+    .submit-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    
+    .submit-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .order-success {
+      text-align: center;
+      padding: 60px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background: #22c55e;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      margin: 0 auto 30px;
+      animation: scaleIn 0.5s ease;
+    }
+    
+    @keyframes scaleIn {
+      from {
+        transform: scale(0);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+    
+    .order-success h3 {
+      font-size: 28px;
+      margin: 0 0 15px 0;
+    }
+    
+    .order-success p {
+      font-size: 16px;
+      margin: 10px 0;
+      line-height: 1.6;
+    }
+    
+    .new-order-button {
+      margin-top: 30px;
+      padding: 14px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      border: 2px solid;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .new-order-button:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Back Button */
+    .back-button {
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      border: 2px solid #2563eb;
+      background: transparent;
+      color: #2563eb;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 30px;
+    }
+    
+    .back-button:hover {
+      background: #2563eb;
+      color: white;
+      transform: translateX(-5px);
+    }
+    
+    /* Page Container */
+    .page {
+      min-height: 100%;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 40px;
+      text-align: center;
+    }
+    
+    .footer p {
+      margin: 0;
+      font-size: 15px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+      }
+      
+      .header > div {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .nav {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+      
+      .hero h1 {
+        font-size: 36px;
+      }
+      
+      .hero p {
+        font-size: 18px;
+      }
+      
+      .section-title {
+        font-size: 32px;
+      }
+      
+      .services-grid,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      
+      .order-form {
+        padding: 25px;
+      }
+      
+      .preview-text {
+        font-size: 24px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Header -->
+  <header class="header" id="header">
+   <div class="logo" id="logo"><span class="logo-icon">🚗</span> <span id="company-name">Zulassungsschilder Düsseldorf</span>
+   </div>
+   <div style="display: flex; align-items: center; gap: 30px;">
+    <nav class="nav" id="nav"><a href="#services" id="nav-services">Leistungen</a> <a href="#order" id="nav-order">Bestellen</a> <a href="#features" id="nav-features">Vorteile</a> <a href="#contact" id="nav-contact">Kontakt</a> <a href="javascript:void(0)" onclick="showImpressum()" id="nav-impressum">Impressum</a> <a href="javascript:void(0)" onclick="showAGB()" id="nav-agb">AGB</a>
+    </nav>
+   </div>
+  </header><!-- Main Page -->
+  <div class="page" id="main-page"><!-- Hero Section -->
+   <section class="hero" id="hero">
+    <h1 id="hero-title">Ihr Kennzeichen-Spezialist in Düsseldorf</h1>
+    <p id="hero-subtitle">Alle Arten von Kfz-Kennzeichen schnell und professionell – direkt vor Ort</p><a href="#order" class="cta-button" id="cta-button">Jetzt Kennzeichen bestellen</a>
+   </section><!-- Services Section -->
+   <section class="services" id="services">
+    <h2 class="section-title" id="services-title">Unsere Kennzeichen-Leistungen</h2>
+    <div class="services-grid">
+     <div class="service-card" id="service-1">
+      <div class="service-icon">
+       🏷️
+      </div>
+      <h3>Standard-Kennzeichen</h3>
+      <p>Klassische Kfz-Kennzeichen für Pkw, Lkw und Motorräder in allen gängigen Größen.</p>
+      <ul class="service-features">
+       <li>DIN-zertifizierte Qualität</li>
+       <li>Reflektierende Oberfläche</li>
+       <li>Sofort verfügbar</li>
+       <li>Alle Größen vorrätig</li>
+      </ul>
+     </div>
+     <div class="service-card" id="service-2">
+      <div class="service-icon">
+       ⚡
+      </div>
+      <h3>E-Kennzeichen</h3>
+      <p>Spezielle Kennzeichen für Elektro- und Hybridfahrzeuge mit E-Zusatz.</p>
+      <ul class="service-features">
+       <li>Für Elektroautos</li>
+       <li>Für Hybridfahrzeuge</li>
+       <li>Parkvorteile nutzen</li>
+       <li>Schnelle Anfertigung</li>
+      </ul>
+     </div>
+     <div class="service-card" id="service-3">
+      <div class="service-icon">
+       🛡️
+      </div>
+      <h3>Saison-Kennzeichen</h3>
+      <p>Kennzeichen mit Saisonzulassung für Cabrios, Motorräder und Wohnmobile.</p>
+      <ul class="service-features">
+       <li>Flexible Zeiträume</li>
+       <li>Kosten sparen</li>
+       <li>Versicherungsrabatt</li>
+       <li>Individuelle Beratung</li>
+      </ul>
+     </div>
+     <div class="service-card" id="service-4">
+      <div class="service-icon">
+       🔄
+      </div>
+      <h3>Wechselkennzeichen</h3>
+      <p>Ein Kennzeichen für zwei Fahrzeuge – ideal für Zweitwagen.</p>
+      <ul class="service-features">
+       <li>Für 2 Fahrzeuge</li>
+       <li>Kosten reduzieren</li>
+       <li>Gleiche Fahrzeugklasse</li>
+       <li>Einfacher Wechsel</li>
+      </ul>
+     </div>
+     <div class="service-card" id="service-5">
+      <div class="service-icon">
+       🚙
+      </div>
+      <h3>Kurzzeitkennzeichen</h3>
+      <p>5-Tages-Kennzeichen für Überführungen und Probefahrten.</p>
+      <ul class="service-features">
+       <li>Gültig 5 Tage</li>
+       <li>Für Überführungen</li>
+       <li>Für Probefahrten</li>
+       <li>Sofort mitnehmbar</li>
+      </ul>
+     </div>
+     <div class="service-card" id="service-6">
+      <div class="service-icon">
+       🔴
+      </div>
+      <h3>Rote Kennzeichen</h3>
+      <p>Händlerkennzeichen für gewerbliche Nutzung und Oldtimer.</p>
+      <ul class="service-features">
+       <li>Für Händler</li>
+       <li>Für Oldtimer-Clubs</li>
+       <li>Mehrfachnutzung</li>
+       <li>Gewerbliche Fahrten</li>
+      </ul>
+     </div>
+     <div class="service-card" id="service-7">
+      <div class="service-icon">
+       🏛️
+      </div>
+      <h3>H-Kennzeichen</h3>
+      <p>Historische Kennzeichen für Oldtimer ab 30 Jahren.</p>
+      <ul class="service-features">
+       <li>Für Fahrzeuge ab 30 Jahren</li>
+       <li>Steuervorteile</li>
+       <li>Versicherungsrabatt</li>
+       <li>Wertsteigerung</li>
+      </ul>
+     </div>
+     <div class="service-card" id="service-8">
+      <div class="service-icon">
+       🎯
+      </div>
+      <h3>Wunschkennzeichen</h3>
+      <p>Ihr individuelles Kennzeichen mit Wunschkombination.</p>
+      <ul class="service-features">
+       <li>Freie Buchstaben-Zahlen-Wahl</li>
+       <li>Reservierung möglich</li>
+       <li>Persönliche Beratung</li>
+       <li>Schnelle Prägung</li>
+      </ul>
+     </div>
+    </div>
+   </section><!-- Features Section -->
+   <section class="features" id="features">
+    <h2 class="section-title">Warum zu uns?</h2>
+    <div class="features-grid">
+     <div class="feature-item">
+      <div class="feature-icon">
+       ⚡
+      </div>
+      <h3>Express-Service</h3>
+      <p>Ihr Kennzeichen in wenigen Minuten – keine langen Wartezeiten</p>
+     </div>
+     <div class="feature-item">
+      <div class="feature-icon">
+       ✓
+      </div>
+      <h3>Höchste Qualität</h3>
+      <p>DIN-zertifizierte Schilder mit reflektierender Oberfläche</p>
+     </div>
+     <div class="feature-item">
+      <div class="feature-icon">
+       💰
+      </div>
+      <h3>Faire Preise</h3>
+      <p>Transparente Preisgestaltung ohne versteckte Kosten</p>
+     </div>
+     <div class="feature-item">
+      <div class="feature-icon">
+       📍
+      </div>
+      <h3>Zentrale Lage</h3>
+      <p>Mitten in Düsseldorf – einfach zu erreichen</p>
+     </div>
+    </div>
+   </section><!-- Order Section -->
+   <section class="order-section" id="order">
+    <div class="order-content">
+     <h2 class="section-title">Kennzeichen jetzt bestellen</h2>
+     <p style="font-size: 18px; margin-bottom: 40px; text-align: center;">Konfigurieren Sie Ihr Wunschkennzeichen in wenigen Schritten</p>
+     <div class="order-container">
+      <form class="order-form" id="order-form" onsubmit="handleOrder(event)">
+       <div class="form-group"><label for="kennzeichen-type">Kennzeichen-Typ *</label> <select id="kennzeichen-type" required> <option value="">Bitte wählen...</option> <option value="standard">Standard-Kennzeichen</option> <option value="e-kennzeichen">E-Kennzeichen</option> <option value="saison">Saison-Kennzeichen</option> <option value="wechsel">Wechselkennzeichen</option> <option value="kurzzeit">Kurzzeitkennzeichen</option> <option value="rot">Rote Kennzeichen</option> <option value="h-kennzeichen">H-Kennzeichen</option> <option value="wunsch">Wunschkennzeichen</option> </select>
+       </div>
+       <div class="form-row">
+        <div class="form-group"><label for="kennzeichen-city">Stadtkennung *</label> <input type="text" id="kennzeichen-city" placeholder="z.B. D" maxlength="3" required>
+        </div>
+        <div class="form-group"><label for="kennzeichen-letters">Buchstaben *</label> <input type="text" id="kennzeichen-letters" placeholder="z.B. AB" maxlength="2" required>
+        </div>
+        <div class="form-group"><label for="kennzeichen-numbers">Zahlen *</label> <input type="text" id="kennzeichen-numbers" placeholder="z.B. 1234" maxlength="4" required>
+        </div>
+       </div>
+       <div class="kennzeichen-preview" id="kennzeichen-preview">
+        <div class="preview-plate">
+         <div class="preview-eu">
+          <div class="preview-stars">
+           ★★★★★★★★★★★★
+          </div>
+          <div class="preview-d">
+           D
+          </div>
+         </div>
+         <div class="preview-text"><span id="preview-city">D</span> <span id="preview-letters">AB</span> <span id="preview-numbers">1234</span>
+         </div>
+        </div>
+       </div>
+       <div class="form-group"><label for="customer-name">Ihr Name *</label> <input type="text" id="customer-name" placeholder="Vor- und Nachname" required>
+       </div>
+       <div class="form-group"><label for="customer-phone">Telefonnummer *</label> <input type="tel" id="customer-phone" placeholder="0211 / 123 456 78" required>
+       </div>
+       <div class="form-group"><label for="customer-email">E-Mail-Adresse *</label> <input type="email" id="customer-email" placeholder="ihre@email.de" required>
+       </div>
+       <div class="form-group"><label for="customer-message">Anmerkungen (optional)</label> <textarea id="customer-message" rows="4" placeholder="Besondere Wünsche oder Fragen..."></textarea>
+       </div><button type="submit" class="submit-button" id="submit-button"> <span id="submit-text">Bestellung absenden</span> </button>
+      </form>
+      <div class="order-success" id="order-success" style="display: none;">
+       <div class="success-icon">
+        ✓
+       </div>
+       <h3>Vielen Dank für Ihre Bestellung!</h3>
+       <p>Wir haben Ihre Anfrage erhalten und werden uns in Kürze bei Ihnen melden.</p>
+       <p><strong>Ihre Bestellnummer:</strong> <span id="order-number"></span></p><button class="new-order-button" onclick="resetForm()">Neue Bestellung</button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section class="contact" id="contact">
+    <div class="contact-content">
+     <h2 class="section-title" id="contact-title">Kontakt &amp; Öffnungszeiten</h2>
+     <p style="font-size: 18px; margin-bottom: 20px;">Besuchen Sie uns direkt vor Ort oder rufen Sie uns an – wir beraten Sie gerne!</p>
+     <div class="contact-info">
+      <div class="contact-item" id="contact-1">
+       <div class="contact-item-icon">
+        📍
+       </div>
+       <h3>Adresse</h3>
+       <p>Musterstraße 123<br>
+        40210 Düsseldorf</p>
+      </div>
+      <div class="contact-item" id="contact-2">
+       <div class="contact-item-icon">
+        📞
+       </div>
+       <h3>Telefon</h3>
+       <p>0211 / 123 456 78<br>
+        Mo-Fr: 8:00 - 18:00 Uhr<br>
+        Sa: 9:00 - 14:00 Uhr</p>
+      </div>
+      <div class="contact-item" id="contact-3">
+       <div class="contact-item-icon">
+        ✉️
+       </div>
+       <h3>E-Mail</h3>
+       <p>info@kennzeichen-duesseldorf.de<br><br>
+        Schnelle Antwort garantiert</p>
+      </div>
+     </div><!-- Contact Form -->
+     <div class="contact-form-section">
+      <form class="contact-form" id="contact-form" onsubmit="handleContactForm(event)">
+       <h3>Schreiben Sie uns</h3>
+       <div class="form-group"><label for="contact-name">Ihr Name *</label> <input type="text" id="contact-name" placeholder="Vor- und Nachname" required>
+       </div>
+       <div class="form-group"><label for="contact-email">E-Mail-Adresse *</label> <input type="email" id="contact-email" placeholder="ihre@email.de" required>
+       </div>
+       <div class="form-group"><label for="contact-phone">Telefonnummer</label> <input type="tel" id="contact-phone" placeholder="0211 / 123 456 78">
+       </div>
+       <div class="form-group"><label for="contact-subject">Betreff *</label> <input type="text" id="contact-subject" placeholder="Worum geht es?" required>
+       </div>
+       <div class="form-group"><label for="contact-text">Ihre Nachricht *</label> <textarea id="contact-text" rows="6" placeholder="Schreiben Sie uns Ihr Anliegen..." required></textarea>
+       </div><button type="submit" class="submit-button" id="contact-submit-button"> <span id="contact-submit-text">Nachricht senden</span> </button>
+      </form>
+      <div class="contact-success" id="contact-success" style="display: none;">
+       <div class="success-icon">
+        ✓
+       </div>
+       <h3>Nachricht gesendet!</h3>
+       <p>Vielen Dank für Ihre Nachricht. Wir melden uns schnellstmöglich bei Ihnen.</p><button class="new-order-button" onclick="resetContactForm()">Neue Nachricht</button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Impressum Page -->
+   <div class="page" id="impressum-page" style="display: none;">
+    <section class="legal-section">
+     <div class="legal-content"><button class="back-button" onclick="showMainPage()">← Zurück zur Startseite</button>
+      <h2 class="section-title">Impressum</h2>
+      <h3>Angaben gemäß § 5 TMG</h3>
+      <p>Zulassungsschilder Düsseldorf GmbH<br>
+        Musterstraße 123<br>
+        40210 Düsseldorf</p>
+      <h3>Vertreten durch</h3>
+      <p>Geschäftsführer: Max Mustermann</p>
+      <h3>Kontakt</h3>
+      <p>Telefon: 0211 / 123 456 78<br>
+        E-Mail: info@kennzeichen-duesseldorf.de</p>
+      <h3>Registereintrag</h3>
+      <p>Eintragung im Handelsregister<br>
+        Registergericht: Amtsgericht Düsseldorf<br>
+        Registernummer: HRB 12345</p>
+      <h3>Umsatzsteuer-ID</h3>
+      <p>Umsatzsteuer-Identifikationsnummer gemäß §27 a Umsatzsteuergesetz:<br>
+        DE123456789</p>
+      <h3>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h3>
+      <p>Max Mustermann<br>
+        Musterstraße 123<br>
+        40210 Düsseldorf</p>
+      <h3>Haftungsausschluss</h3>
+      <p><strong>Haftung für Inhalte:</strong><br>
+        Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen.</p>
+      <p><strong>Haftung für Links:</strong><br>
+        Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen.</p>
+     </div>
+    </section>
+   </div><!-- AGB Page -->
+   <div class="page" id="agb-page" style="display: none;">
+    <section class="legal-section">
+     <div class="legal-content"><button class="back-button" onclick="showMainPage()">← Zurück zur Startseite</button>
+      <h2 class="section-title">Allgemeine Geschäftsbedingungen (AGB)</h2>
+      <h3>1. Geltungsbereich</h3>
+      <p>Diese Allgemeinen Geschäftsbedingungen gelten für alle Verträge zwischen Zulassungsschilder Düsseldorf GmbH und unseren Kunden über die Herstellung und den Verkauf von Kfz-Kennzeichen.</p>
+      <h3>2. Vertragsschluss</h3>
+      <p>Der Vertrag kommt durch die Bestellung des Kunden und unsere Auftragsbestätigung zustande. Mit der Bestellung erkennt der Kunde diese AGB an.</p>
+      <h3>3. Preise und Zahlung</h3>
+      <p>Alle Preise verstehen sich in Euro inklusive der gesetzlichen Mehrwertsteuer. Die Zahlung erfolgt bei Abholung bar oder per EC-Karte. Bei Versand ist Vorkasse erforderlich.</p>
+      <h3>4. Lieferung und Abholung</h3>
+      <ul>
+       <li>Standard-Kennzeichen sind in der Regel sofort verfügbar</li>
+       <li>Sonderkennzeichen können eine Bearbeitungszeit von 1-3 Werktagen erfordern</li>
+       <li>Bei Versand kommen die Versandkosten hinzu</li>
+       <li>Die Lieferzeit beträgt 2-5 Werktage innerhalb Deutschlands</li>
+      </ul>
+      <h3>5. Widerrufsrecht</h3>
+      <p>Verbrauchern steht ein gesetzliches Widerrufsrecht zu. Die Widerrufsfrist beträgt 14 Tage ab Erhalt der Ware. Das Widerrufsrecht erlischt bei individuell angefertigten Kennzeichen nach Kundenwunsch.</p>
+      <h3>6. Gewährleistung</h3>
+      <p>Wir gewährleisten, dass alle Kennzeichen den gesetzlichen Anforderungen entsprechen und DIN-zertifiziert sind. Bei Mängeln haben Sie Anspruch auf Nachbesserung oder Ersatzlieferung.</p>
+      <h3>7. Haftung</h3>
+      <p>Wir haften für Vorsatz und grobe Fahrlässigkeit. Bei leichter Fahrlässigkeit haften wir nur bei Verletzung wesentlicher Vertragspflichten. Die Haftung ist auf den vorhersehbaren Schaden begrenzt.</p>
+      <h3>8. Datenschutz</h3>
+      <p>Wir verarbeiten Ihre personenbezogenen Daten ausschließlich zur Vertragsabwicklung und gemäß den Bestimmungen der DSGVO. Ihre Daten werden nicht an Dritte weitergegeben.</p>
+      <h3>9. Schlussbestimmungen</h3>
+      <p>Es gilt das Recht der Bundesrepublik Deutschland. Sollten einzelne Bestimmungen unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.</p>
+      <p style="margin-top: 40px; font-size: 14px; opacity: 0.8;">Stand: Januar 2024</p>
+     </div>
+    </section>
+   </div><!-- Footer -->
+   <footer class="footer" id="footer">
+    <p id="footer-text">© 2024 Zulassungsschilder Düsseldorf - Ihr Partner für alle Kfz-Kennzeichen</p>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      company_name: "Zulassungsschilder Düsseldorf",
+      hero_title: "Ihr Kennzeichen-Spezialist in Düsseldorf",
+      hero_subtitle: "Alle Arten von Kfz-Kennzeichen schnell und professionell – direkt vor Ort",
+      services_title: "Unsere Kennzeichen-Leistungen",
+      contact_title: "Kontakt & Öffnungszeiten",
+      footer_text: "© 2024 Zulassungsschilder Düsseldorf - Ihr Partner für alle Kfz-Kennzeichen",
+      background_color: "#f8f9fa",
+      header_background: "#ffffff",
+      primary_color: "#2563eb",
+      text_color: "#1a1a1a",
+      card_background: "#ffffff",
+      font_family: "Segoe UI",
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+
+    async function onConfigChange(newConfig) {
+      config = { ...config, ...newConfig };
+      
+      const baseSize = config.font_size || defaultConfig.font_size;
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Segoe UI, Tahoma, Geneva, Verdana, sans-serif';
+      const fontFamily = `${customFont}, ${baseFontStack}`;
+      
+      document.body.style.fontFamily = fontFamily;
+      document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      document.body.style.color = config.text_color || defaultConfig.text_color;
+      
+      const header = document.getElementById('header');
+      header.style.backgroundColor = config.header_background || defaultConfig.header_background;
+      
+      const logo = document.getElementById('logo');
+      logo.style.color = config.text_color || defaultConfig.text_color;
+      logo.style.fontSize = `${baseSize * 1.75}px`;
+      
+      const companyName = document.getElementById('company-name');
+      companyName.textContent = config.company_name || defaultConfig.company_name;
+      
+      const navLinks = document.querySelectorAll('.nav a');
+      navLinks.forEach(link => {
+        link.style.color = config.text_color || defaultConfig.text_color;
+        link.style.fontSize = `${baseSize}px`;
+      });
+      
+      const hero = document.getElementById('hero');
+      hero.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      
+      const heroTitle = document.getElementById('hero-title');
+      heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+      heroTitle.style.fontSize = `${baseSize * 3.25}px`;
+      heroTitle.style.color = config.text_color || defaultConfig.text_color;
+      
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      heroSubtitle.style.fontSize = `${baseSize * 1.375}px`;
+      heroSubtitle.style.color = config.text_color || defaultConfig.text_color;
+      
+      const ctaButton = document.getElementById('cta-button');
+      ctaButton.style.backgroundColor = config.primary_color || defaultConfig.primary_color;
+      ctaButton.style.color = config.card_background || defaultConfig.card_background;
+      ctaButton.style.fontSize = `${baseSize * 1.125}px`;
+      
+      const services = document.getElementById('services');
+      services.style.backgroundColor = config.card_background || defaultConfig.card_background;
+      
+      const servicesTitle = document.getElementById('services-title');
+      servicesTitle.textContent = config.services_title || defaultConfig.services_title;
+      servicesTitle.style.fontSize = `${baseSize * 2.625}px`;
+      servicesTitle.style.color = config.text_color || defaultConfig.text_color;
+      
+      const serviceCards = document.querySelectorAll('.service-card');
+      serviceCards.forEach(card => {
+        card.style.backgroundColor = config.background_color || defaultConfig.background_color;
+        card.style.color = config.text_color || defaultConfig.text_color;
+        
+        const h3 = card.querySelector('h3');
+        h3.style.fontSize = `${baseSize * 1.5}px`;
+        h3.style.color = config.text_color || defaultConfig.text_color;
+        
+        const p = card.querySelector('p');
+        p.style.fontSize = `${baseSize}px`;
+        p.style.color = config.text_color || defaultConfig.text_color;
+        
+        const features = card.querySelectorAll('.service-features li');
+        features.forEach(li => {
+          li.style.fontSize = `${baseSize * 0.9375}px`;
+          li.style.color = config.text_color || defaultConfig.text_color;
+        });
+        
+        const beforeElements = card.querySelectorAll('.service-features li');
+        beforeElements.forEach(li => {
+          li.style.setProperty('color', config.primary_color || defaultConfig.primary_color);
+        });
+      });
+      
+      const features = document.getElementById('features');
+      features.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      
+      const featureItems = document.querySelectorAll('.feature-item');
+      featureItems.forEach(item => {
+        const h3 = item.querySelector('h3');
+        h3.style.fontSize = `${baseSize * 1.375}px`;
+        h3.style.color = config.text_color || defaultConfig.text_color;
+        
+        const p = item.querySelector('p');
+        p.style.fontSize = `${baseSize}px`;
+        p.style.color = config.text_color || defaultConfig.text_color;
+      });
+      
+      const contact = document.getElementById('contact');
+      contact.style.backgroundColor = config.card_background || defaultConfig.card_background;
+      
+      const contactTitle = document.getElementById('contact-title');
+      contactTitle.textContent = config.contact_title || defaultConfig.contact_title;
+      contactTitle.style.fontSize = `${baseSize * 2.625}px`;
+      contactTitle.style.color = config.text_color || defaultConfig.text_color;
+      
+      const contactItems = document.querySelectorAll('.contact-item');
+      contactItems.forEach(item => {
+        item.style.backgroundColor = config.background_color || defaultConfig.background_color;
+        item.style.color = config.text_color || defaultConfig.text_color;
+        
+        const h3 = item.querySelector('h3');
+        h3.style.fontSize = `${baseSize * 1.25}px`;
+        h3.style.color = config.text_color || defaultConfig.text_color;
+        
+        const p = item.querySelector('p');
+        p.style.fontSize = `${baseSize}px`;
+        p.style.color = config.text_color || defaultConfig.text_color;
+      });
+      
+      const footer = document.getElementById('footer');
+      footer.style.backgroundColor = config.header_background || defaultConfig.header_background;
+      
+      const footerText = document.getElementById('footer-text');
+      footerText.textContent = config.footer_text || defaultConfig.footer_text;
+      footerText.style.fontSize = `${baseSize * 0.9375}px`;
+      footerText.style.color = config.text_color || defaultConfig.text_color;
+      
+      // Order Section Styling
+      const orderSection = document.getElementById('order');
+      if (orderSection) {
+        orderSection.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      }
+      
+      const orderForm = document.getElementById('order-form');
+      if (orderForm) {
+        orderForm.style.backgroundColor = config.card_background || defaultConfig.card_background;
+        orderForm.style.color = config.text_color || defaultConfig.text_color;
+      }
+      
+      const formLabels = document.querySelectorAll('.form-group label');
+      formLabels.forEach(label => {
+        label.style.color = config.text_color || defaultConfig.text_color;
+        label.style.fontSize = `${baseSize * 0.9375}px`;
+      });
+      
+      const formInputs = document.querySelectorAll('.form-group input, .form-group select, .form-group textarea');
+      formInputs.forEach(input => {
+        input.style.fontSize = `${baseSize}px`;
+        input.style.backgroundColor = config.background_color || defaultConfig.background_color;
+        input.style.color = config.text_color || defaultConfig.text_color;
+      });
+      
+      const submitButton = document.getElementById('submit-button');
+      if (submitButton) {
+        submitButton.style.backgroundColor = config.primary_color || defaultConfig.primary_color;
+        submitButton.style.color = config.card_background || defaultConfig.card_background;
+        submitButton.style.fontSize = `${baseSize * 1.125}px`;
+      }
+      
+      const orderSuccess = document.getElementById('order-success');
+      if (orderSuccess) {
+        orderSuccess.style.backgroundColor = config.card_background || defaultConfig.card_background;
+        orderSuccess.style.color = config.text_color || defaultConfig.text_color;
+      }
+      
+      const newOrderButton = document.querySelector('.new-order-button');
+      if (newOrderButton) {
+        newOrderButton.style.backgroundColor = config.card_background || defaultConfig.card_background;
+        newOrderButton.style.color = config.primary_color || defaultConfig.primary_color;
+        newOrderButton.style.borderColor = config.primary_color || defaultConfig.primary_color;
+        newOrderButton.style.fontSize = `${baseSize}px`;
+      }
+      
+      // Contact Form Styling
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.style.backgroundColor = config.card_background || defaultConfig.card_background;
+        contactForm.style.color = config.text_color || defaultConfig.text_color;
+      }
+      
+      const contactSuccess = document.getElementById('contact-success');
+      if (contactSuccess) {
+        contactSuccess.style.backgroundColor = config.card_background || defaultConfig.card_background;
+        contactSuccess.style.color = config.text_color || defaultConfig.text_color;
+      }
+      
+      // Legal Sections Styling
+      const legalSections = document.querySelectorAll('.legal-section');
+      legalSections.forEach((section, index) => {
+        section.style.backgroundColor = index % 2 === 0 ? config.background_color || defaultConfig.background_color : config.card_background || defaultConfig.card_background;
+        section.style.color = config.text_color || defaultConfig.text_color;
+      });
+      
+      const legalContents = document.querySelectorAll('.legal-content h3, .legal-content p, .legal-content li');
+      legalContents.forEach(element => {
+        element.style.color = config.text_color || defaultConfig.text_color;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.card_background || defaultConfig.card_background,
+              set: (value) => {
+                config.card_background = value;
+                window.elementSdk.setConfig({ card_background: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.header_background || defaultConfig.header_background,
+              set: (value) => {
+                config.header_background = value;
+                window.elementSdk.setConfig({ header_background: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["company_name", config.company_name || defaultConfig.company_name],
+          ["hero_title", config.hero_title || defaultConfig.hero_title],
+          ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+          ["services_title", config.services_title || defaultConfig.services_title],
+          ["contact_title", config.contact_title || defaultConfig.contact_title],
+          ["footer_text", config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+
+    // Live-Vorschau des Kennzeichens
+    function updatePreview() {
+      const city = document.getElementById('kennzeichen-city').value.toUpperCase() || 'D';
+      const letters = document.getElementById('kennzeichen-letters').value.toUpperCase() || 'AB';
+      const numbers = document.getElementById('kennzeichen-numbers').value || '1234';
+      
+      document.getElementById('preview-city').textContent = city;
+      document.getElementById('preview-letters').textContent = letters;
+      document.getElementById('preview-numbers').textContent = numbers;
+    }
+
+    // Event Listener für Live-Vorschau
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('kennzeichen-city').addEventListener('input', updatePreview);
+      document.getElementById('kennzeichen-letters').addEventListener('input', updatePreview);
+      document.getElementById('kennzeichen-numbers').addEventListener('input', updatePreview);
+    });
+
+    // Bestellung verarbeiten
+    function handleOrder(event) {
+      event.preventDefault();
+      
+      const submitButton = document.getElementById('submit-button');
+      const submitText = document.getElementById('submit-text');
+      
+      // Button deaktivieren und Ladezustand anzeigen
+      submitButton.disabled = true;
+      submitText.textContent = 'Wird gesendet...';
+      
+      // Bestelldaten sammeln
+      const orderData = {
+        type: document.getElementById('kennzeichen-type').value,
+        city: document.getElementById('kennzeichen-city').value.toUpperCase(),
+        letters: document.getElementById('kennzeichen-letters').value.toUpperCase(),
+        numbers: document.getElementById('kennzeichen-numbers').value,
+        name: document.getElementById('customer-name').value,
+        phone: document.getElementById('customer-phone').value,
+        email: document.getElementById('customer-email').value,
+        message: document.getElementById('customer-message').value
+      };
+      
+      // Simuliere Serveranfrage (2 Sekunden)
+      setTimeout(() => {
+        // Bestellnummer generieren
+        const orderNumber = 'KZ-' + Date.now().toString().slice(-8);
+        document.getElementById('order-number').textContent = orderNumber;
+        
+        // Formular ausblenden, Erfolg anzeigen
+        document.getElementById('order-form').style.display = 'none';
+        document.getElementById('order-success').style.display = 'block';
+        
+        // Nach oben scrollen
+        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      }, 2000);
+    }
+
+    // Formular zurücksetzen
+    function resetForm() {
+      document.getElementById('order-form').reset();
+      document.getElementById('order-form').style.display = 'block';
+      document.getElementById('order-success').style.display = 'none';
+      
+      const submitButton = document.getElementById('submit-button');
+      const submitText = document.getElementById('submit-text');
+      submitButton.disabled = false;
+      submitText.textContent = 'Bestellung absenden';
+      
+      // Vorschau zurücksetzen
+      updatePreview();
+    }
+
+    // Kontaktformular verarbeiten
+    function handleContactForm(event) {
+      event.preventDefault();
+      
+      const submitButton = document.getElementById('contact-submit-button');
+      const submitText = document.getElementById('contact-submit-text');
+      
+      // Button deaktivieren und Ladezustand anzeigen
+      submitButton.disabled = true;
+      submitText.textContent = 'Wird gesendet...';
+      
+      // Kontaktdaten sammeln
+      const contactData = {
+        name: document.getElementById('contact-name').value,
+        email: document.getElementById('contact-email').value,
+        phone: document.getElementById('contact-phone').value,
+        subject: document.getElementById('contact-subject').value,
+        message: document.getElementById('contact-text').value
+      };
+      
+      // Simuliere Serveranfrage (2 Sekunden)
+      setTimeout(() => {
+        // Formular ausblenden, Erfolg anzeigen
+        document.getElementById('contact-form').style.display = 'none';
+        document.getElementById('contact-success').style.display = 'block';
+        
+        // Nach oben scrollen
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      }, 2000);
+    }
+
+    // Kontaktformular zurücksetzen
+    function resetContactForm() {
+      document.getElementById('contact-form').reset();
+      document.getElementById('contact-form').style.display = 'block';
+      document.getElementById('contact-success').style.display = 'none';
+      
+      const submitButton = document.getElementById('contact-submit-button');
+      const submitText = document.getElementById('contact-submit-text');
+      submitButton.disabled = false;
+      submitText.textContent = 'Nachricht senden';
+    }
+
+    // Seitennavigation
+    function showImpressum() {
+      document.getElementById('main-page').style.display = 'none';
+      document.getElementById('impressum-page').style.display = 'block';
+      document.getElementById('agb-page').style.display = 'none';
+      window.scrollTo(0, 0);
+    }
+
+    function showAGB() {
+      document.getElementById('main-page').style.display = 'none';
+      document.getElementById('impressum-page').style.display = 'none';
+      document.getElementById('agb-page').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    function showMainPage() {
+      document.getElementById('main-page').style.display = 'block';
+      document.getElementById('impressum-page').style.display = 'none';
+      document.getElementById('agb-page').style.display = 'none';
+      window.scrollTo(0, 0);
+    }
+
+    onConfigChange(defaultConfig);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99ffad6d0026c7db',t:'MTc2MzM4NzIyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
